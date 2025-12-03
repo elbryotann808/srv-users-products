@@ -7,8 +7,14 @@
 
     // Environment Settings
     // See also https://aka.ms/tsconfig/module
-    "module": "nodenext",
-    "target": "esnext",
+
+    // "module": "nodenext",
+    "module": "esnext",
+    "moduleResolution": "node",
+    "resolveJsonModule": true,
+
+    // "target": "esnext",
+    "target": "es2023",
     "types": [],
     // For nodejs:
     // "lib": ["esnext"],
@@ -34,6 +40,8 @@
 
     // Recommended Options
     "strict": true,
+    "esModuleInterop": true,
+
     "jsx": "react-jsx",
     "verbatimModuleSyntax": true,
     "isolatedModules": true,

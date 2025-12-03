@@ -1,0 +1,14 @@
+{
+  "openapi": "3.0.4",
+  "info": {
+    "title": "API",
+    "description": "This is a API docs",
+    "version": "0.1.9"
+  },
+  "servers": [
+    {
+      "url": "localhost:3000",
+      "description": "This in dev server"
+    }
+  ]
+}
