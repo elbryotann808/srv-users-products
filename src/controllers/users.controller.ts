@@ -3,38 +3,11 @@ import { prisma } from "../db";
 
 // const domain = process.env.DOMAIN
 
-export async function getUser(req: Request, res: Response) {
-  try {
-    const idString = req.params.id;
-    if (!idString)
-      return res.status(401).json({ message: "ID user is requiredd" });
-    const id = Number(idString);
-
-    const user = await prisma.users.findUnique({
-      where: {
-        id: id,
-      },
-    });
-    if (!user)
-      return res.status(401).json({ message: `The user ID ${id} not exist` });
-
-    const urlAvatar = `http://${req.get("host")}/static/images/avatar/${
-      user.avatar
-    }`;
-    user["avatar"] = urlAvatar;
-
-    res.status(200).json(user);
-  } catch (err) {
-    console.log(err);
-    res.status(500).json({ message: "Internal error server" });
-  }
-}
-
 export async function getUsers(req: Request, res: Response) {
   try {
     const usersDb = await prisma.users.findMany();
     if (!usersDb)
-      return res.status(401).json({ message: "Not exist user yet" });
+      return res.status(404).json({ message: "No users exist yet" });
 
     const users = usersDb.map((user) => {
       const urlAvatar = `http://${req.get("host")}/static/images/avatar/${
@@ -50,6 +23,33 @@ export async function getUsers(req: Request, res: Response) {
     });
 
     res.status(200).json(users);
+  } catch (err) {
+    console.log(err);
+    res.status(500).json({ message: "Internal error server" });
+  }
+}
+
+export async function getUser(req: Request, res: Response) {
+  try {
+    const idString = req.params.id;
+    if (!idString)
+      return res.status(400).json({ message: "ID user is required" });
+    const id = Number(idString);
+
+    const user = await prisma.users.findUnique({
+      where: {
+        id: id,
+      },
+    });
+    if (!user)
+      return res.status(404).json({ message: `The user ID ${id} not exist` });
+
+    const urlAvatar = `http://${req.get("host")}/static/images/avatar/${
+      user.avatar
+    }`; 
+    user["avatar"] = urlAvatar;
+
+    res.status(200).json(user);
   } catch (err) {
     console.log(err);
     res.status(500).json({ message: "Internal error server" });

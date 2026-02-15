@@ -7,8 +7,195 @@
   },
   "servers": [
     {
-      "url": "localhost:3000",
+      "url": "/api",
       "description": "This in dev server"
     }
-  ]
+  ], 
+  "tags": [
+    { "name": "Users", "description": "This is a description" },
+    { "name": "Products", "description": "This is a description"}
+  ], 
+  "components": {
+    "parameters": {
+      "IdUserPath": {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "description": "user ID",
+        "schemas": { "type": "string", "example": "1" }
+      }
+    },
+    "schemas": {
+      "productResponse": {
+        "type": "object", 
+        "properties": {
+          "id": { "type": "number", "example": 1 },
+          "name": { "type": "string", "example": "Apple" }, 
+          "description": { "type": "string", "example": "Fresh, natural apple Enjoy the authentic taste of our apples, carefully grown to offer quality and freshness in every bite. Crisp texture you notice from the first bite. Sweet flavor with a slight tartness, great for all tastes." },
+          "createdAt": { "type": "string", "example": "2025-12-16T01:19:59.236Z" },
+          "updatedAt": { "type": "string", "example": "2025-12-16T01:19:59.236Z" }, 
+          "category": { "type": "string", "example": "Fruits" }, 
+          "image": { "type": "string", "example": "http://localhost:3000/static/images/products/apple.png" },
+          "price": { "type": "number", "example": 1600 }
+        }
+      },
+      "userResponse": {
+        "type": "object", 
+        "properties": {
+          "id": { "type": "number", "example": 1 },
+          "email": { "type": "string", "example": "camilacastriel@email.com" },
+          "firs_name": { "type": "string", "example": "Camila" }, 
+          "last_name": { "type": "string", "example": "Castriel" },
+          "avatar": { "type": "string", "example": "http://localhost:3000/static/images/avatar/camila-castriel.jpeg" }, 
+          "createdAt": { "type": "string", "example": "2025-12-16T01:45:28.117Z" }, 
+          "updatedAt": { "type": "string", "example": "2025-12-16T01:45:28.117Z" }
+        }
+      },
+      "ErrorResponseRequiredFields": {
+        "type": "object",
+        "properties": {
+          "message": { "type": "string", "example": "ID user is required" } 
+        }
+      },
+      "ErrorResponseUserNotExists": { 
+        "type": "object",
+        "properties": { 
+          "message": { "type": "string",  "example": "No users exist yet"}
+        }
+      },
+      "ErrorResponseServer": {
+        "type": "object", 
+        "properties": { 
+          "message": { "type": "string", "example": "Internal error server" }
+        }
+      }, 
+      "ErrorResponseUserIdNotExists": {
+        "type": "object", 
+        "properties": {
+          "message": { "type": "string", "example": "The user ID 123 not exist`" }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/users": { 
+      "get": {
+        "tags": ["Users"],
+        "sammary": "Get all users",
+        "description": "Get all users in the database", 
+        "responses": {
+          "200": {
+            "description": "Return all users from the database",
+            "content": {
+              "application/json": {
+                "shema": { 
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/userResponse" 
+                  },
+                  "example": [
+                    {
+                      "id": 1,
+                      "email": "camilacastriel@email.com",
+                      "first_name": "Camila",
+                      "last_name": "Castriel",
+                      "avatar": "http://localhost:3000/static/images/avatar/camila-castriel.jpeg"
+                    },
+                    {
+                      "id": 2,
+                      "email": "sandracastriell@email.com",
+                      "first_name": "Sandra",
+                      "last_name": "Castriell",
+                      "avatar": "http://localhost:3000/static/images/avatar/sandra-castriell.jpeg"
+                    }
+                  ]
+                }
+              }
+            }
+          }, 
+          "404": { 
+            "description": "The database has no users and is empty", 
+            "content": {
+              "application/json": {
+                "shema": { "$ref": "#/components/schemas/ErrorResponseUserNotExists" }
+              }
+            }
+          }, 
+          "500": {
+            "description": "Error response when the server fails, and the error is unexpected", 
+            "content": { "application/json": { "shema": { "$ref": "#/components/schemas/ErrorResponseServer" } } }
+          }
+        }
+      }
+    }, 
+    "/users/{id}": {
+      "get": {
+        "tags": ["Users"], 
+        "sammary": "Get a user", 
+        "description": "Get a user using the user ID",
+        "parameters": [
+          { "$ref": "#/components/parameters/IdUserPath" }
+        ],
+        "responses": {
+          "200": {
+            "description": "Return the consulate user using the ID", 
+            "content": {
+              "application/json": {
+                "shema": { "$ref": "#/components/schemas/userResponse" }
+              }
+            }
+          },
+          "400": {
+            "description": "Format is invalid, varify that you have provided the user ID",
+            "content": {
+              "application/json": {
+                "shema": { "$ref": "#/components/schemas/ErrorResponseRequiredFields" }
+              }
+            }
+          }, 
+          "404": {
+            "description": "The user ID does not exist in the database",
+            "content": {
+              "application/json": {
+                "shema": { "$ref": "#/components/schemas/ErrorResponseUserIdNotExists" }
+              }
+            }
+          }, 
+          "500": {
+            "description": "Error response when the server fails, and the error is unexpected", 
+            "content": {
+              "application/json": {
+                "shema": { "$ref": "#/components/schemas/ErrorResponseServer" }
+              }
+            }
+          }
+        }
+      }
+    }, 
+    "/products": {
+      "get": {
+        "tags": ["Products"], 
+        "summaty": "Get all the products", 
+        "description": "", 
+        "responses": {
+          "200": {
+
+          }
+        }
+      },
+      "post": {
+        "tags": ["Products"]
+      }
+    },
+    "/products/{id}": {
+      "get": {
+        "tags": ["Products"], 
+        "summaty": "Get the products using id", 
+        "description": "asdf",
+        "responses": {
+
+        }
+      }
+    }
+  }
 }
